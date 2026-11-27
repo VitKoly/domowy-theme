@@ -82,7 +82,7 @@ function domowy_menu_items( string $location ): array {
 	return array_map(
 		static fn( $item ): array => array(
 			'id'      => (int) $item->ID,
-			'title'   => wp_strip_all_tags( $item->title ),
+			'title'   => domowy_plain_text( (string) $item->title ),
 			'url'     => esc_url_raw( $item->url ),
 			'current' => untrailingslashit( $item->url ) === untrailingslashit( $current_url ),
 			'parent'  => (int) $item->menu_item_parent,

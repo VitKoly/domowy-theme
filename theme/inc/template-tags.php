@@ -8,6 +8,18 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Простий текст без HTML і з розкодованими сутностями (для передачі в React).
+ * React виводить рядок як є, тому `&#8217;` треба перетворити на `’`.
+ *
+ * @param string $html Рядок з можливим HTML/сутностями.
+ */
+function domowy_plain_text( string $html ): string {
+	$text = preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', $html );
+	$text = strip_tags( (string) $text );
+	return trim( html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+}
+
+/**
  * Кількість слів у контенті запису (для часу читання).
  *
  * @param int|null $post_id ID запису.

@@ -148,3 +148,71 @@
     transform: translateY(0.75rem) scale(0.9);
   }
 }
+
+.comments {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.comments__title {
+  font-size: 1.5rem;
+}
+
+.comments__list,
+.comments__list .children {
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.comments__list .children {
+  margin: 1rem 0 0 1.5rem;
+}
+
+.comments__list .comment-body {
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.comments__list .comment-author {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+}
+
+.comments__list .avatar {
+  border-radius: 999px;
+}
+
+.comments__list .comment-meta a,
+.comments__list .says {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.comment-form p {
+  margin: 0 0 1rem;
+}
+
+.comment-form label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+
+.comment-form .comment-form-cookies-consent {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.comment-form .comment-form-cookies-consent label {
+  display: inline;
+  font-weight: 400;
+}

@@ -17,7 +17,7 @@
 		<h2 class="card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 		<div class="card__excerpt"><?php the_excerpt(); ?></div>
 		<a class="card__more" href="<?php the_permalink(); ?>">
-			<?php esc_html_e( 'Читати далі', 'domowy' ); ?> <span aria-hidden="true">→</span>
+			<?php esc_html_e( 'Читати далі', 'domowy-react' ); ?> <span aria-hidden="true">→</span>
 		</a>
 	</div>
 </article>

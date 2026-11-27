@@ -14,7 +14,7 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<a class="skip-link" href="#content"><?php esc_html_e( 'Перейти до вмісту', 'domowy' ); ?></a>
+<a class="skip-link" href="#content"><?php esc_html_e( 'Перейти до вмісту', 'domowy-react' ); ?></a>
 
 <header class="site-header">
 	<div class="container site-header__inner">

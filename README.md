@@ -1,4 +1,4 @@
-# Domowy — WordPress-тема з React-островами
+# Domowy React — WordPress-тема з React-островами
 
 Класична PHP-тема (SEO, сумісність з плагінами) + інтерактивні React-компоненти, зібрані Vite.
 При push у `main` GitHub Actions збирає тему і викладає **лише готову папку `theme/`** на сервер через rsync.
@@ -39,7 +39,7 @@ npm run dev                   # Vite dev-сервер з HMR (тема бачи�
 ```bash
 docker compose run --rm cli wp core install --url=http://localhost:8080 --title=Domowy \
   --admin_user=admin --admin_password=admin --admin_email=admin@example.com --skip-email
-docker compose run --rm cli wp theme activate domowy
+docker compose run --rm cli wp theme activate domowy-react
 ```
 
 Команди: `npm run build` · `npm test` · `npm run test:php` · `npm run lint` · `npm run typecheck` · `npm run format`
@@ -50,9 +50,11 @@ Workflow `.github/workflows/deploy.yml`:
 
 1. на кожен push / PR: `npm ci` → typecheck → lint → тести JS і PHP → build;
 2. лише для `main`: `scripts/deploy-ftp.sh` синхронізує `theme/` по **FTPS** (lftp mirror) у
-   `domowy.vit-koly.pp.ua/wp-content/themes/domowy/`:
+   `domowy.vit-koly.pp.ua/wp-content/themes/domowy-react/`:
    - спершу нові хешовані асети, потім PHP і `manifest.json`, наприкінці видаляються застарілі файли;
-   - видалення можливе лише в папці `themes/domowy` (інакше скрипт зупиняється);
+   - видалення можливе лише в папці `themes/domowy-react`, і лише якщо вона порожня або в ній уже ця тема
+     (`Theme Name: Domowy React` у `style.css`); якщо там чужі файли — деплой зупиняється, нічого не змінюючи;
+   - сусідні теми (зокрема стара `themes/domowy`) не зачіпаються;
    - з'єднання шифрується, ланцюжок сертифіката перевіряється (ім'я хоста — ні: на shared-хостингу сертифікат FTP виданий на ім'я сервера).
 
 Секрети середовища **production** (Settings → Environments → production):

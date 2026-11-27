@@ -15,7 +15,7 @@ if ( post_password_required() ) {
 			<?php
 			printf(
 				/* translators: %s: кількість коментарів */
-				esc_html( _n( '%s коментар', '%s коментарів', get_comments_number(), 'domowy' ) ),
+				esc_html( _n( '%s коментар', '%s коментарів', get_comments_number(), 'domowy-react' ) ),
 				esc_html( number_format_i18n( get_comments_number() ) )
 			);
 			?>
@@ -35,7 +35,7 @@ if ( post_password_required() ) {
 	<?php endif; ?>
 
 	<?php if ( ! comments_open() && get_comments_number() ) : ?>
-		<p class="comments__closed"><?php esc_html_e( 'Коментарі закрито.', 'domowy' ); ?></p>
+		<p class="comments__closed"><?php esc_html_e( 'Коментарі закрито.', 'domowy-react' ); ?></p>
 	<?php endif; ?>
 
 	<?php

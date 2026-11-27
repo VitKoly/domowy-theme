@@ -14,7 +14,7 @@ get_header();
 				<?php
 				if ( is_search() ) {
 					/* translators: %s: пошуковий запит */
-					printf( esc_html__( 'Результати пошуку: %s', 'domowy' ), '<span>' . esc_html( get_search_query() ) . '</span>' );
+					printf( esc_html__( 'Результати пошуку: %s', 'domowy-react' ), '<span>' . esc_html( get_search_query() ) . '</span>' );
 				} elseif ( is_archive() ) {
 					echo wp_kses_post( get_the_archive_title() );
 				} else {
@@ -51,7 +51,7 @@ get_header();
 		);
 		?>
 	<?php else : ?>
-		<p class="empty"><?php esc_html_e( 'Записів поки немає.', 'domowy' ); ?></p>
+		<p class="empty"><?php esc_html_e( 'Записів поки немає.', 'domowy-react' ); ?></p>
 	<?php endif; ?>
 </div>
 <?php

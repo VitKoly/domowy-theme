@@ -34,6 +34,12 @@ $1"
 }
 exists() { LF_TIMEOUT=60 lf "cd \"$1\"" > /dev/null 2>&1; }
 
+# 0. Перевіряємо логін. Без цього збій підключення виглядав би як «порожня папка».
+if ! LOGIN_OUT="$(LF_TIMEOUT=60 lf 'cls -1a /' 2>&1)"; then
+  echo "::error::Не вдалося підключитися/увійти на FTP ($FTP_HOST як $FTP_USER): $(printf '%s' "$LOGIN_OUT" | tail -1)" >&2
+  exit 1
+fi
+
 # 1. Визначаємо папку теми на сервері.
 if [ -n "${FTP_REMOTE_DIR:-}" ]; then
   TARGET="${FTP_REMOTE_DIR%/}"
@@ -43,7 +49,7 @@ elif exists "/wp-content/themes"; then
   TARGET="/$THEME_SUBPATH"
 else
   # FTP-акаунт обмежений самою папкою теми: дозволяємо, лише якщо вона порожня або це вже наша тема.
-  ROOT_LIST="$(LF_TIMEOUT=60 lf 'cls -1a /' 2>/dev/null | grep -vE '^\.{1,2}/?$' || true)"
+  ROOT_LIST="$(printf '%s\n' "$LOGIN_OUT" | grep -vE '^\.{1,2}/?$' | sed '/^$/d' || true)"
   if [ -z "$ROOT_LIST" ] || { printf '%s\n' "$ROOT_LIST" | grep -qx 'style.css' &&
     LF_TIMEOUT=60 lf 'cat /style.css' 2>/dev/null | grep -q 'Theme Name: Domowy'; }; then
     TARGET=""

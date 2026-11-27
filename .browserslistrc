@@ -1,4 +1,6 @@
-> 0.5%
-last 2 versions
+> 0.2%
+last 3 versions
+safari >= 15
+ios_saf >= 15
 not dead
 not op_mini all

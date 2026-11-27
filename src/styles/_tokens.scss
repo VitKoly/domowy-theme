@@ -1,0 +1,38 @@
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', roboto, sans-serif;
+  --font-serif: 'Literata', georgia, 'Times New Roman', serif;
+  --container: 72rem;
+  --container-narrow: 44rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --header-h: 4.25rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Світла тема */
+  --bg: #faf7f2;
+  --surface: #fff;
+  --surface-2: #f2ede4;
+  --text: #1f1b16;
+  --muted: #6b6258;
+  --border: #e6dfd3;
+  --accent: #c2410c;
+  --accent-contrast: #fff;
+  --accent-soft: #fde8d9;
+  --shadow: 0 1px 2px rgb(31 27 22 / 6%), 0 8px 24px -12px rgb(31 27 22 / 18%);
+  --shadow-hover: 0 2px 4px rgb(31 27 22 / 8%), 0 18px 40px -16px rgb(31 27 22 / 28%);
+}
+
+[data-theme='dark'] {
+  --bg: #15130f;
+  --surface: #1e1b16;
+  --surface-2: #2a261f;
+  --text: #f1ece4;
+  --muted: #a69c8f;
+  --border: #36302a;
+  --accent: #fb923c;
+  --accent-contrast: #1a1209;
+  --accent-soft: #3a2414;
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px -12px rgb(0 0 0 / 60%);
+  --shadow-hover: 0 2px 4px rgb(0 0 0 / 50%), 0 18px 40px -16px rgb(0 0 0 / 70%);
+}

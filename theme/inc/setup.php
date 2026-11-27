@@ -49,6 +49,9 @@ add_action(
 
 add_filter( 'script_loader_tag', 'domowy_vite_module_tag', 10, 2 );
 
+add_filter( 'excerpt_length', static fn(): int => 24 );
+add_filter( 'excerpt_more', static fn(): string => '…' );
+
 /**
  * Без «спалаху»: застосовуємо збережену тему до того, як завантажиться CSS.
  */

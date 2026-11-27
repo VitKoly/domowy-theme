@@ -22,10 +22,11 @@ function domowy_word_count( ?int $post_id = null ): int {
  * Дата і автор запису.
  */
 function domowy_post_meta(): void {
+	$author = get_the_author();
 	printf(
-		'<div class="post-meta"><time datetime="%1$s">%2$s</time><span class="post-meta__sep" aria-hidden="true">·</span><span>%3$s</span></div>',
+		'<div class="post-meta"><time datetime="%1$s">%2$s</time>%3$s</div>',
 		esc_attr( get_the_date( DATE_W3C ) ),
 		esc_html( get_the_date() ),
-		esc_html( get_the_author() )
+		$author ? '<span class="post-meta__sep" aria-hidden="true">·</span><span>' . esc_html( $author ) . '</span>' : ''
 	);
 }

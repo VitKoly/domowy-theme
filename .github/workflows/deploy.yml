@@ -97,8 +97,8 @@ jobs:
             printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           else
             echo "::warning::Секрет SSH_KNOWN_HOSTS не задано — ключ сервера береться через ssh-keyscan без перевірки. Додайте його (див. README)."
-            ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" > ~/.ssh/known_hosts
-            test -s ~/.ssh/known_hosts || { echo "::error::ssh-keyscan не отримав ключ від $SSH_HOST:$SSH_PORT"; exit 1; }
+            ssh-keyscan -T 10 -p "$SSH_PORT" "$SSH_HOST" > ~/.ssh/known_hosts 2>/dev/null || true
+            test -s ~/.ssh/known_hosts || { echo "::error::ssh-keyscan не отримав ключ від сервера на порту $SSH_PORT. Перевірте SSH_HOST і SSH_PORT (на цьому хостингу SSH зазвичай на 21098)."; exit 1; }
           fi
 
       - name: Deploy (rsync)

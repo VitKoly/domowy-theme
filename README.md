@@ -49,16 +49,19 @@ docker compose run --rm cli wp theme activate domowy
 Workflow `.github/workflows/deploy.yml`:
 
 1. на кожен push / PR: `npm ci` → typecheck → lint → тести JS і PHP → build;
-2. лише для `main`: rsync `theme/` → `/home/vitkolyp/domowy.vit-koly.pp.ua/wp-content/themes/domowy/` (з `--delete`, тільки в межах цієї папки).
+2. лише для `main`: `scripts/deploy-ftp.sh` синхронізує `theme/` по **FTPS** (lftp mirror) у
+   `domowy.vit-koly.pp.ua/wp-content/themes/domowy/`:
+   - спершу нові хешовані асети, потім PHP і `manifest.json`, наприкінці видаляються застарілі файли;
+   - видалення можливе лише в папці `themes/domowy` (інакше скрипт зупиняється);
+   - з'єднання шифрується, ланцюжок сертифіката перевіряється (ім'я хоста — ні: на shared-хостингу сертифікат FTP виданий на ім'я сервера).
 
-Секрети (**Settings → Secrets and variables → Actions**):
+Секрети середовища **production** (Settings → Environments → production):
 
-| Секрет            | Значення                                                                                               |
-| ----------------- | ------------------------------------------------------------------------------------------------------ |
-| `SSH_HOST`        | хост сервера                                                                                           |
-| `SSH_USER`        | SSH-користувач (напр. `vitkolyp`)                                                                      |
-| `SSH_PORT`        | порт SSH (на цьому сервері `21098`)                                                                    |
-| `SSH_PRIVATE_KEY` | приватний ключ, публічна частина якого є в `~/.ssh/authorized_keys` на сервері                         |
-| `SSH_KNOWN_HOSTS` | ключ сервера (рекомендовано): вивід `ssh-keyscan -p <порт> <хост>`, звірений з тим, що показує хостинг |
+| Секрет           | Значення                                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------- |
+| `FTP_HOST`       | `domowy.vit-koly.pp.ua`                                                                     |
+| `FTP_USER`       | логін FTP-акаунта cPanel                                                                    |
+| `FTP_PASSWORD`   | пароль FTP-акаунта                                                                          |
+| `FTP_REMOTE_DIR` | необов'язково: шлях до папки теми від кореня FTP-акаунта, якщо автовизначення не спрацювало |
 
 Ручний запуск: вкладка **Actions → Build & Deploy → Run workflow**.

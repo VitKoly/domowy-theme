@@ -1,0 +1,13 @@
+/*
+Theme Name: Domowy
+Theme URI: https://domowy.vit-koly.pp.ua/
+Author: VitKoly
+Description: Легка тема з React-островами, зібрана Vite.
+Version: 1.0.0
+Requires at least: 6.4
+Requires PHP: 8.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: domowy
+*/
+/* Стилі теми підключаються зі збірки (assets/dist). */

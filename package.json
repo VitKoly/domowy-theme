@@ -15,7 +15,8 @@
     "lint:js": "eslint .",
     "lint:css": "stylelint \"src/**/*.scss\"",
     "format": "prettier --write .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:php": "php tests/php/vite-test.php"
   },
   "dependencies": {
     "react": "^19.3.1",

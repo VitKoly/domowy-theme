@@ -1,0 +1,109 @@
+name: Build & Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  THEME_DIR: theme
+  DEPLOY_PATH: /home/vitkolyp/domowy.vit-koly.pp.ua/wp-content/themes/domowy/
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test (JS)
+        run: npm test
+
+      - name: Test (PHP)
+        run: |
+          php -v | head -1
+          find theme -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+          npm run test:php
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload built theme
+        uses: actions/upload-artifact@v4
+        with:
+          name: domowy-theme
+          path: ${{ env.THEME_DIR }}/
+          include-hidden-files: true
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Download built theme
+        uses: actions/download-artifact@v4
+        with:
+          name: domowy-theme
+          path: dist-theme
+
+      - name: Check secrets
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          for v in SSH_HOST SSH_USER SSH_PRIVATE_KEY; do
+            if [ -z "${!v}" ]; then echo "::error::Секрет $v не задано (Settings → Secrets and variables → Actions)"; exit 1; fi
+          done
+          test -f dist-theme/style.css || { echo "::error::Збірка не містить style.css"; exit 1; }
+          test -f dist-theme/assets/dist/.vite/manifest.json || { echo "::error::Нема manifest.json"; exit 1; }
+
+      - name: Setup SSH
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Deploy (rsync)
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+        run: |
+          case "$DEPLOY_PATH" in */themes/domowy/) ;; *) echo "::error::Небезпечний DEPLOY_PATH"; exit 1;; esac
+          SSH="ssh -p $SSH_PORT -i $HOME/.ssh/deploy_key -o StrictHostKeyChecking=yes"
+          $SSH "$SSH_USER@$SSH_HOST" "mkdir -p '$DEPLOY_PATH'"
+          rsync -rlptzv --delete --delete-delay \
+            --exclude='.hot' \
+            -e "$SSH" \
+            dist-theme/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH"
+
+      - name: Cleanup
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

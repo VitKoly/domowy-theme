@@ -3,3 +3,5 @@ theme/assets/dist
 .superpowers
 package-lock.json
 *.php
+docs
+.claude

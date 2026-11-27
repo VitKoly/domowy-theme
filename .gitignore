@@ -4,3 +4,4 @@ theme/assets/dist/
 .DS_Store
 *.log
 .env
+.claude/
